@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Circuito Estructurado - Rojo sobre Blanco</title>
+    <style>
+        body {
+            margin: 0;
+            background-color: #ffffff;
+            font-family: Arial, sans-serif;
+        }
+
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .overlay {
+            position: relative;
+            display: flex;
+            width: 100%;
+            height: 100vh;
+        }
+
+        .left,
+        .right {
+            width: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .left {
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .left img {
+            max-width: 80%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .right {
+          
+            color: #111;
+            font-size: 1.2em;
+            line-height: 1.6;
+            text-align: justify;
+            background-color: rgba(255, 255, 255, 0.7); 
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="circuitCanvas"></canvas>
+
+    <div class="overlay">
+        <div class="left">
+           <div class="content">
+    <h3 style="text-align: center; color: #aa232e;">Algunos Clientes</h3>
+    <div id="random-clients"></div>
+  </div>
+
+  <!-- Lista oculta de logos -->
+  <div id="client-list" style="display:none;">
+    <img src="img/clientes/AmericaRestaurante.png" alt="Cliente 1" width="200" height="90">
+    <!-- Agrega los demás logos aquí -->
+    <img src="img/clientes/Vans.png" alt="Cliente 17" width="200" height="90">
+  </div>
+
+  <script>
+    const allClients = Array.from(document.querySelectorAll('#client-list img'));
+    const container = document.getElementById('random-clients');
+
+    function mostrarClientesAleatorios() {
+      container.innerHTML = '';
+      const shuffled = allClients.sort(() => 0.5 - Math.random());
+      const selected = shuffled.slice(0, 6);
+
+      selected.forEach(img => {
+        const col = document.createElement('div');
+        col.className = 'clients-classic';
+        const clonedImg = img.cloneNode(true);
+        col.appendChild(clonedImg);
+        container.appendChild(col);
+      });
+    }
+
+    mostrarClientesAleatorios();
+    setInterval(mostrarClientesAleatorios, 5000);
+  </script>
+        </div>
+        <div class="right">
+          <H2>Nuestros Clientes, Nuestra Mejor Referencia</H2>
+            <p>
+                En AIDC SRL, nos enorgullece contar con la confianza de una amplia variedad de negocios que ya gestionan sus ventas, inventarios y facturación en línea de forma más fácil, rápida y segura con nuestro sistema. Desde tiendas de abarrotes y ferreterías hasta restaurantes, boutiques, farmacias y laboratorios, nuestra solución se adapta a cada tipo de negocio.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('circuitCanvas');
+        const ctx = canvas.getContext('2d');
+
+        const gridSize = 20; 
+        const chanceToTurn = 0.25; 
+        const chanceToBranch = 0.08; 
+        const maxLines = 15;
+
+        const lineColor = 'rgba(255, 0, 0, 0.6)';
+        const headColor = 'rgba(211, 0, 0, 1)';
+
+        let lines = [];
+        let canvasWidth, canvasHeight;
+
+        class Line {
+            constructor(x, y) {
+                this.gridX = x || Math.floor(Math.random() * (canvasWidth / gridSize));
+                this.gridY = y || Math.floor(Math.random() * (canvasHeight / gridSize));
+                this.direction = Math.floor(Math.random() * 4);
+                this.history = [{x: this.gridX, y: this.gridY}];
+                this.maxLength = Math.floor(Math.random() * 80) + 20;
+            }
+
+            update() {
+                if (Math.random() < chanceToTurn || this.isAtEdge()) {
+                    this.direction = (Math.random() > 0.5) ? (this.direction + 1) % 4 : (this.direction + 3) % 4;
+                }
+
+                switch (this.direction) {
+                    case 0: this.gridY--; break;
+                    case 1: this.gridX++; break;
+                    case 2: this.gridY++; break;
+                    case 3: this.gridX--; break;
+                }
+
+                this.history.push({x: this.gridX, y: this.gridY});
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.moveTo(this.history[0].x * gridSize, this.history[0].y * gridSize);
+                for (let i = 1; i < this.history.length; i++) {
+                    ctx.lineTo(this.history[i].x * gridSize, this.history[i].y * gridSize);
+                }
+                ctx.strokeStyle = lineColor;
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                const headX = this.gridX * gridSize;
+                const headY = this.gridY * gridSize;
+                ctx.fillStyle = headColor;
+                ctx.shadowColor = headColor;
+                ctx.shadowBlur = 10;
+                ctx.fillRect(headX - 2, headY - 2, 4, 4);
+                ctx.shadowBlur = 0;
+            }
+
+            isAtEdge() {
+                return (
+                    (this.direction === 0 && this.gridY <= 0) ||
+                    (this.direction === 1 && this.gridX >= canvasWidth / gridSize - 1) ||
+                    (this.direction === 2 && this.gridY >= canvasHeight / gridSize - 1) ||
+                    (this.direction === 3 && this.gridX <= 0)
+                );
+            }
+
+            isDead() {
+                return this.history.length >= this.maxLength;
+            }
+        }
+
+        function setup() {
+            canvasWidth = canvas.width = window.innerWidth;
+            canvasHeight = canvas.height = window.innerHeight;
+            lines = [];
+        }
+
+        function animate() {
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.1)';
+            ctx.fillRect(0, 0, canvasWidth, canvasHeight);
+
+            while (lines.length < maxLines) {
+                lines.push(new Line());
+            }
+
+            for (let i = lines.length - 1; i >= 0; i--) {
+                const line = lines[i];
+                line.update();
+                line.draw();
+
+                if (Math.random() < chanceToBranch) {
+                    if (lines.length < maxLines) {
+                        lines.push(new Line(line.gridX, line.gridY));
+                    }
+                }
+
+                if (line.isDead()) {
+                    lines.splice(i, 1);
+                }
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', setup);
+        setup();
+        animate();
+    </script>
+</body>
+</html>

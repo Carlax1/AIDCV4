@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soluciones Tecnológicas AIDC</title>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap');
+
+        :root {
+            /* Paleta de colores: Rojo, Blanco y Dorado */
+            --primary-color: #c00000; /* Rojo Fuerte */
+            --accent-color: #D4AF37; /* Dorado */
+            --dark-color-text: #212121; /* Texto oscuro para fondos claros */
+            --light-color-bg: #ffffff; /* Fondo Blanco */
+            --secondary-color-bg: #f9f9f9; /* Un gris muy claro para secciones */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--light-color-bg);
+            color: var(--dark-color-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            overflow: hidden;
+            padding: 0 2rem;
+        }
+
+        .main-header {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        #particles-js {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: var(--light-color-bg);
+            z-index: 1;
+        }
+
+        .header-content {
+            z-index: 2;
+            position: relative;
+            color: var(--dark-color-text); /* Texto oscuro para el encabezado */
+            animation: fadeInDown 1.5s ease-out;
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .main-header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .main-header p {
+            font-size: 1.5rem;
+            font-weight: 300;
+        }
+
+        .content-section {
+            padding: 6rem 0;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .content-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .content-section:nth-child(even) { /* Cambiado a 'even' para alternar con el fondo blanco */
+            background-color: var(--secondary-color-bg);
+        }
+
+        .content-section h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary-color);
+        }
+
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .col-5, .col-6, .col-7 {
+            padding: 1rem;
+        }
+
+        .col-5 { width: 41.66%; }
+        .col-6 { width: 50%; }
+        .col-7 { width: 58.33%; }
+
+
+        img.image-fit, img.image-featured {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            border: 1px solid #eee;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.4s ease;
+        }
+
+        img.image-fit:hover, img.image-featured:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 30px rgba(212, 175, 55, 0.4); /* Sombra dorada */
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        ul li {
+            /* Icono de check en color rojo */
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%23c00000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-check-circle"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>') no-repeat left center;
+            padding-left: 35px;
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+        
+        p strong {
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        .features {
+            margin-top: 4rem;
+        }
+
+        .features h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark-color-text);
+            border-bottom: 2px solid var(--accent-color); /* Línea dorada bajo el subtítulo */
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        .main-footer {
+            background: var(--dark-color-text);
+            color: var(--secondary-color-bg);
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 4rem;
+        }
+
+        @media(max-width: 768px) {
+            .row {
+                flex-direction: column;
+            }
+            .col-5, .col-6, .col-7 {
+                width: 100%;
+                padding: 1rem 0;
+            }
+            .main-header h1 {
+                font-size: 2.5rem;
+            }
+            .main-header p {
+                font-size: 1.2rem;
+            }
+            .content-section h2 {
+                font-size: 2rem;
+            }
+            .content-section {
+                padding: 4rem 0;
+            }
+        }
+    </style>
+    </head>
+<body>
+
+    <header class="main-header">
+        <div id="particles-js"></div>
+        <div class="header-content container">
+            <h1>Soluciones Tecnológicas Avanzadas</h1>
+            <p>Innovación y eficiencia para su empresa</p>
+        </div>
+    </header>
+
+    <main id="main-content">
+        
+        <section class="content-section" id="consultoria">
+            <div class="container">
+                <h2>Consultoría sobre Implementaciones Tecnológicas</h2>
+                <div class="row">
+                    <div class="col-6">
+                        <img src="img\consultoria-sobre-implementaciones-tecnologicas-cochabamba.png" alt="Consultoría Tecnológica" class="image-fit"/>
+                    </div>
+                    <div class="col-6">
+                        <p><strong>AIDC SRL está formada por un equipo multidisciplinario de profesionales que cuenta con los conocimientos y experiencia necesarios para ejecutar consultorías sobre implementación de nuevas tecnologías para empresas comerciales, industriales y de servicios.</strong></p>
+                        <p>El servicio de consultoría se ofrece después de una evaluación preliminar de las necesidades del cliente y de sostener las reuniones que sean necesarias con los ejecutivos involucrados con el proyecto específico.</p>
+                        <p>Entre los servicios de consultoría que realizamos están:</p>
+                        <ul>
+                            <li>Aplicaciones de dispositivos móviles para...</li>
+                            <li>Requerimientos de software para atender necesidades específicas.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section" id="contabilidad">
+            <div class="container">
+                <h2>Sistema de Contabilidad Integrado Mercury</h2>
+                <div class="row">
+                    <div class="col-6">
+                        <img src="img\scim.png" alt="Sistema de contabilidad Mercury" class="image-featured"/>
+                    </div>
+                    <div class="col-6">
+                        <p>El "SISTEMA CONTABLE INTEGRADO MERCURY”, es un programa contable que integra la contabilidad con ventas e inventarios, para empresas del rubro:</p>
+                        <ul>
+                            <li>Empresas Comerciales</li>
+                            <li>Empresas Industriales</li>
+                            <li>Empresas de Servicio</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="row features">
+                    <div class="col-7">
+                        <h3>Beneficios del Sistema Contable</h3>
+                        <ul>
+                            <li>Interfaz amigable e intuitivo para el usuario.</li>
+                            <li>Multiusuario y Multiempresa.</li>
+                            <li>Facilidad de exportación de Informes a diferentes formatos: PDF, Excel, txt.</li>
+                            <li>Plan de cuentas adecuado al SIAT para empresas comerciales, industriales y de servicio.</li>
+                            <li>Informes de los Estados Financieros.</li>
+                        </ul>
+                    </div>
+                    <div class="col-5">
+                        <img src="img\contabilidad.jpg" alt="Beneficios sistema contable" class="image-featured"/>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+      
+        <section class="content-section" id="inventarios">
+            <div class="container">
+                <h2>Sistema de Control de Inventarios</h2>
+                <div class="row">
+                    <div class="col-6">
+                        <img src="img\sistema-de-control-de-inventarios.png" alt="Sistema de control de inventarios" class="image-fit"/>
+                    </div>
+                    <div class="col-6">
+                        <p>Aplicación informática que permite realizar el control y seguimiento de los inventarios, agilizando los procesos de conteo y verificación de stocks mediante:</p>
+                        <ul>
+                            <li>La reducción de errores en la identificación del producto.</li>
+                            <li>Identificación de ítems con diferencias entre stock físico y teórico.</li>
+                            <li>Información precisa y en línea del estado de los almacenes.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section" id="ventas">
+            <div class="container">
+                <h2>Sistema de Gestión de Ventas e Inventarios</h2>
+                <div class="row">
+                    <div class="col-6">
+                        <img src="img\sistema-de-gestion-de-ventas-e-inventarios.png" alt="Sistema de gestión de ventas e inventarios" class="image-featured"/>
+                    </div>
+                    <div class="col-6">
+                        <p>SGC le permite llevar el control y seguimiento de los procesos asociados a ventas e inventarios, desde el registro de productos, movimientos de stock, ventas y reportes. La característica principal de SGC es su versatilidad para ajustarse a los requerimientos de diversos rubros y sobre todo la facilidad de uso.</p>
+                        <p>Nuestro sistema está siendo empleado por empresas/negocios de diferentes rubros: Micromercados, Restaurantes, Fast foods, Tiendas en general, Farmacias, Etc.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section" id="venta-movil">
+            <div class="container">
+                <h2>Sistema de Venta Facil</h2>
+                <div class="row">
+                    <div class="col-6">
+                        <img src="img\venta-de-productos-datalogic-zebra-epson-cochabamba.png" alt="Sistema de Venta Facil" class="image-featured"/>
+                    </div>
+                    <div class="col-6">
+                        <p>Nuestra solución para Venta Facil automatiza el registro de ventas y facturación mediante el registro de datos desde un dispositivo portatil.</p>
+                        <p>Permite registrar y generar facturas o recibos mediante conexión inalámbrica a una impresora portátil.</p>
+                        <p>Incluye control de inventarios y reportes de existencias y productos vendidos.</p>
+                    </div>
+                </div>
+                 
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2025 Soluciones Tecnológicas AIDC. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // Animación de aparición al hacer scroll
+            const sections = document.querySelectorAll('.content-section');
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+
+            // Configuración de Particles.js para el fondo del encabezado con los nuevos colores
+            particlesJS("particles-js", {
+                "particles": {
+                    "number": {
+                        "value": 60,
+                        "density": {
+                            "enable": true,
+                            "value_area": 800
+                        }
+                    },
+                    "color": {
+                        "value": "#c00000" /* Partículas Rojas */
+                    },
+                    "shape": {
+                        "type": "circle"
+                    },
+                    "opacity": {
+                        "value": 0.7,
+                        "random": true,
+                    },
+                    "size": {
+                        "value": 3,
+                        "random": true,
+                    },
+                    "line_linked": {
+                        "enable": true,
+                        "distance": 150,
+                        "color": "#888888", /* Lineas grises para no sobrecargar */
+                        "opacity": 0.4,
+                        "width": 1
+                    },
+                    "move": {
+                        "enable": true,
+                        "speed": 4,
+                        "direction": "none",
+                        "random": false,
+                        "straight": false,
+                        "out_mode": "out",
+                        "bounce": false
+                    }
+                },
+                "interactivity": {
+                    "detect_on": "canvas",
+                    "events": {
+                        "onhover": {
+                            "enable": true,
+                            "mode": "repulse"
+                        },
+                        "onclick": {
+                            "enable": true,
+                            "mode": "push"
+                        },
+                        "resize": true
+                    },
+                    "modes": {
+                        "repulse": {
+                            "distance": 150,
+                            "duration": 0.4
+                        },
+                        "push": {
+                            "particles_nb": 4
+                        }
+                    }
+                },
+                "retina_detect": true
+            });
+        });
+    </script>
+    </body>
+</html>
